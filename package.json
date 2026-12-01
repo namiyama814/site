@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-workspace",
+  "private": true,
+  "packageManager": "pnpm@10.4.1",
+  "scripts": {
+    "dev": "pnpm --filter @portfolio/site dev",
+    "build": "pnpm -r --if-present build",
+    "check": "pnpm -r --if-present check",
+    "dev:admin": "pnpm --filter @portfolio/admin dev",
+    "dev:api": "pnpm --filter @portfolio/admin dev:api",
+    "test": "pnpm --filter @portfolio/admin test"
+  }
+}

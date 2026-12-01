@@ -1,0 +1,2 @@
+SETUP_SECRET=replace-with-a-long-random-setup-secret
+ENCRYPTION_SECRET=replace-with-a-different-long-random-encryption-secret

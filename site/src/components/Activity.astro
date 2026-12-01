@@ -1,0 +1,34 @@
+---
+import {markdown,type Activity} from '@portfolio/content';
+interface Props { all?: boolean; activities: Activity[] }
+const { all = false, activities: items } = Astro.props;
+const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
+const activities = all ? sorted : sorted.slice(0, 3);
+---
+<section id="activity"><div class="section-head"><h2>Activity<span>活動</span></h2>{!all && sorted.length > 3 && <a class="view-all" href="/activity">View all</a>}</div><ul class="activity">{activities.map((a, index) => <li><button class="activity-open" data-dialog={`activity-${index}`} aria-haspopup="dialog"><span class="activity-meta"><time>{a.date}</time><span class="activity-type">{a.type}</span></span><span class="activity-title">{a.title}</span></button><dialog id={`activity-${index}`} aria-labelledby={`activity-title-${index}`}><div class="dialog-heading"><h2 id={`activity-title-${index}`}>{a.title}</h2><button class="dialog-close" aria-label="閉じる"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p class="dialog-meta">{a.date} · {a.type}</p>{a.details && <div class="dialog-details markdown" set:html={markdown(a.details)} />}</dialog></li>)}</ul></section>
+<script>
+ document.querySelectorAll<HTMLButtonElement>('.activity-open').forEach(button => {
+   button.addEventListener('click', () => {
+     const dialog = document.getElementById(button.dataset.dialog ?? '');
+     if (dialog instanceof HTMLDialogElement) dialog.showModal();
+   });
+ });
+ document.querySelectorAll<HTMLDialogElement>('dialog').forEach(dialog => {
+   let closing = false;
+   const close = async () => {
+     if (closing) return;
+     closing = true;
+     dialog.classList.add('closing');
+     await Promise.allSettled(dialog.getAnimations({ subtree: true }).map(animation => animation.finished));
+     dialog.close();
+     dialog.classList.remove('closing');
+     closing = false;
+   };
+   dialog.addEventListener('cancel', event => { event.preventDefault(); void close(); });
+   dialog.querySelector('.dialog-close')?.addEventListener('click', () => { void close(); });
+   dialog.addEventListener('click', event => {
+     const bounds = dialog.getBoundingClientRect();
+     if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) void close();
+   });
+ });
+</script>

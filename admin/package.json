@@ -1,0 +1,37 @@
+{
+  "name": "@portfolio/admin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "dev:api": "wrangler dev --port 8787 --persist-to ../.wrangler/state",
+    "build": "vite build",
+    "check": "tsc --noEmit",
+    "deploy": "pnpm build && wrangler deploy",
+    "types": "wrangler types",
+    "db:migrate": "wrangler d1 migrations apply portfolio --local --persist-to ../.wrangler/state",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@portfolio/content": "workspace:*",
+    "@simplewebauthn/browser": "14.0.0",
+    "@simplewebauthn/server": "14.1.0",
+    "hono": "^4.11.0",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.0",
+    "vitest": "^4.1.12",
+    "wrangler": "4.169.1"
+  }
+}
