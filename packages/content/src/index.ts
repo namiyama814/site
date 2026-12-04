@@ -56,4 +56,12 @@ export const contentSchema = z.object({
 export type Portfolio = z.infer<typeof contentSchema>;
 export type Activity = Portfolio["activities"][number];
 const md = new MarkdownIt({ html: false, breaks: true, linkify: false });
+const renderLink = md.renderer.rules.link_open ?? ((tokens, index, options, _env, renderer) => renderer.renderToken(tokens, index, options));
+md.renderer.rules.link_open = (tokens, index, options, env, renderer) => {
+  if (/^https?:\/\//i.test(tokens[index].attrGet("href") ?? "")) {
+    tokens[index].attrSet("target", "_blank");
+    tokens[index].attrSet("rel", "noopener noreferrer");
+  }
+  return renderLink(tokens, index, options, env, renderer);
+};
 export const markdown = (source: string) => md.render(source);

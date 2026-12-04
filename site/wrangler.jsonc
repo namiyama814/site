@@ -1,6 +1,8 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "namiyama-site",
+  "account_id": "2a1ab8b6a9b36f7f0c4292dce044e0c4",
+  "routes": [{ "pattern": "namiyama.mobi", "custom_domain": true }],
   "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-11-30",
   "compatibility_flags": ["nodejs_compat"],
@@ -9,7 +11,7 @@
     {
       "binding": "DB",
       "database_name": "portfolio",
-      "database_id": "00000000-0000-0000-0000-000000000001",
+      "database_id": "ebb1875a-d481-403d-8f77-5d867b217f9a",
     },
   ],
   "observability": {

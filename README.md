@@ -21,6 +21,10 @@ pnpm --filter @portfolio/site preview
 
 ビルド出力は `site/dist/` です。
 
+公開ページに `?for=ai` を付けると、HTMLの代わりに `text/markdown; charset=utf-8` で公開データを返します。`/?for=ai` はプロフィール・制作物・全活動・外部リンク、`/activity?for=ai` は全活動（新しい順、本文を含む）を返します。
+
+通常アクセスのHTMLにも、同じMarkdownを非表示の `<pre id="ai-content" hidden data-format="text/markdown">` として埋め込みます。内容はHTMLエスケープされ、DOMの `textContent` から取得できます。
+
 ## 内容の差し替え
 
 `site/src/data/portfolio.ts` の名前、自己紹介、スキル、制作物、活動、外部リンクを編集します。現在の内容はすべてサンプルです。制作物と外部リンクの `url` を設定するとリンクになります。未設定のリンクはクリックできません。

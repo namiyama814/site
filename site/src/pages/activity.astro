@@ -2,13 +2,15 @@
 import Activity from '../components/Activity.astro';
 import SiteStyles from '../components/SiteStyles.astro';
 import {getPublished} from '../data/published';
+import {markdownResponse, portfolioMarkdown} from '../data/markdown';
 const portfolio=await getPublished();
+if (Astro.url.searchParams.get('for') === 'ai') return markdownResponse(portfolio, true);
 Astro.response.headers.set('Cache-Control','no-store');
 ---
 <!doctype html>
 <html lang="ja">
-<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><meta name="description" content={`${portfolio.name}の活動一覧`}/><link rel="icon" href="data:,"/><title>Activity — {portfolio.name}</title></head>
-<body><a class="skip" href="#main">本文へ移動</a><div class="page"><main id="main" class="activity-page"><Activity all activities={portfolio.activities} /></main><footer><span>© {new Date().getFullYear()} {portfolio.name}</span></footer></div></body>
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><meta name="description" content={`${portfolio.name}の活動一覧`}/><link rel="icon" href="data:,"/><title>namiyama</title></head>
+<body><pre id="ai-content" hidden data-format="text/markdown">{portfolioMarkdown(portfolio, true)}</pre><a class="skip" href="#main">本文へ移動</a><div class="page"><main id="main" class="activity-page"><Activity all activities={portfolio.activities} /></main><footer><span>© {new Date().getFullYear()} {portfolio.name}</span></footer></div></body>
 </html>
 <SiteStyles />
 <style>.activity-page{display:block}.activity-page :global(#activity){width:100%}</style>
